@@ -91,6 +91,12 @@ const routes = [
         name: 'ExecutionLog',
         component: () => import('../views/task-scheduler/ExecutionLog.vue'),
         meta: { title: '执行日志', hidden: true }
+      },
+      {
+        path: 'monitor/rca',
+        name: 'RootCauseAnalysis',
+        component: () => import('../views/monitor/RootCauseAnalysis.vue'),
+        meta: { title: 'AI 根因分析' }
       }
     ]
   },

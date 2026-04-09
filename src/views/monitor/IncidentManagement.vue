@@ -105,8 +105,15 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="130" fixed="right">
+        <el-table-column fixed="right" label="操作" width="180">
           <template #default="{ row }">
+            <el-tooltip content="AI 根因分析" placement="top">
+              <el-button
+                :icon="MagicStick" link
+                size="small" type="primary"
+                @click="handleAIAnalysis(row)"
+              />
+            </el-tooltip>
             <el-tooltip content="开始处理" placement="top">
               <el-button
                 link :icon="VideoPlay"
@@ -239,15 +246,31 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import {onMounted, reactive, ref} from 'vue'
+import {useRouter} from 'vue-router'
 import {
-  Document, Warning, CircleCheck, Search, Refresh, Plus,
-  Edit, Delete, VideoPlay, CircleCheckFilled, Loading
+  CircleCheck,
+  CircleCheckFilled,
+  Delete,
+  Document,
+  Edit,
+  Loading,
+  MagicStick,
+  Plus,
+  Refresh,
+  Search,
+  VideoPlay,
+  Warning
 } from '@element-plus/icons-vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import {ElMessage, ElMessageBox} from 'element-plus'
 import {
-  getIncidentStats, getIncidentList, createIncident,
-  updateIncident, deleteIncident, updateIncidentStatus, getBusinessLines
+  createIncident,
+  deleteIncident,
+  getBusinessLines,
+  getIncidentList,
+  getIncidentStats,
+  updateIncident,
+  updateIncidentStatus
 } from '@/api/incident.js'
 
 // ===================== 常量 =====================
@@ -365,6 +388,22 @@ async function handleDelete(row) {
 }
 
 // ===================== 工具函数 =====================
+const router = useRouter()
+
+// ========= AI 根因分析跳转 =========
+function handleAIAnalysis(row) {
+  router.push({
+    path: '/monitor/rca',
+    query: {
+      source: row.businessLine || '',
+      host: '',  // 故障管理中暂无主机字段
+      service: row.dept || '',
+      level: row.level === 'P1' ? 'ERROR' : row.level === 'P2' ? 'ERROR' : 'WARN',
+      message: row.alertDesc || ''
+    }
+  })
+}
+
 const getLevelTagType = (level) => {
   const types = { P1: 'danger', P2: 'warning', P3: '', P4: 'info' }
   return types[level] || 'info'
