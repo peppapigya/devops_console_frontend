@@ -90,19 +90,23 @@
               placement="top"
             >
               <div :class="`action-${action.status}`" class="action-card">
-                <!-- 标题行 -->
+                <!-- 工具与描述 -->
                 <div class="action-header">
                   <el-tag :type="riskTag(action.risk_level)" effect="plain" size="small">
                     {{ riskLabel(action.risk_level) }}
                   </el-tag>
-                  <span class="action-desc">{{ action.description }}</span>
+                  <el-tag v-if="action.tool_name" effect="plain" size="small" style="margin-left: 4px;" type="info">
+                    <el-icon><MagicStick /></el-icon> {{ action.tool_name }}
+                  </el-tag>
+                  <span class="action-desc" style="margin-left: 8px;">{{ action.description }}</span>
                   <el-tag :type="actionStatusTag(action.status)" size="small">
                     {{ actionStatusLabel(action.status) }}
                   </el-tag>
                 </div>
-                <!-- 思考过程 -->
+                <!-- 思考过程 (Chain of Thought) -->
                 <div v-if="action.thought" class="action-thought">
-                  💭 {{ action.thought }}
+                  <div class="thought-header"><el-icon><ChatDotRound /></el-icon> AI 推理:</div>
+                  <div class="thought-content">{{ action.thought }}</div>
                 </div>
                 <!-- 命令行 -->
                 <div class="action-cmd">
@@ -443,6 +447,8 @@ function connectSSE(sessionId) {
       status: 'running',
       action_order: p.action_order,
       description: p.description,
+      tool_name: p.tool_name,
+      thought: p.thought,
       command: p.command,
       target: p.target
     })
@@ -805,11 +811,26 @@ const actionStatusLabel = (s) => ({ pending: '待执行', running: '执行中', 
   color: #303133;
 }
 .action-thought {
-  font-size: 12px;
-  color: #909399;
-  font-style: italic;
+  background: rgba(240, 242, 245, 0.7);
+  border-radius: 6px;
+  padding: 8px 12px;
   margin-bottom: 8px;
+  border-left: 3px solid #6b7280;
+}
+.thought-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.thought-content {
+  font-size: 12px;
+  color: #6b7280;
   line-height: 1.5;
+  white-space: pre-wrap;
 }
 .action-cmd {
   display: flex;
