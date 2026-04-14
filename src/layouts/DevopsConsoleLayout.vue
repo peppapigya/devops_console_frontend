@@ -475,6 +475,32 @@ onMounted(() => {
   color: #fff;
 }
 
+:deep(.sidebar-menu .el-menu--inline),
+:deep(.sidebar-menu .el-sub-menu .el-menu) {
+  background: transparent !important;
+}
+
+:deep(.sidebar-menu .el-menu--inline .el-menu-item) {
+  background: transparent !important;
+  color: rgba(219, 231, 244, 0.72) !important;
+}
+
+:deep(.sidebar-menu .el-menu--inline .el-menu-item:hover) {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #fff !important;
+}
+
+:deep(.sidebar-menu .el-menu--inline .el-menu-item.is-active) {
+  background: rgba(31, 111, 235, 0.22) !important;
+  color: #fff !important;
+}
+
+:deep(.sidebar-menu .el-menu-item.is-disabled),
+:deep(.sidebar-menu .el-sub-menu__title.is-disabled) {
+  background: transparent !important;
+  color: rgba(219, 231, 244, 0.35) !important;
+}
+
 .collapse-btn {
   margin: 12px 6px 2px;
   border: none;

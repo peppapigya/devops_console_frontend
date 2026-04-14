@@ -136,11 +136,14 @@ const handleLogin = async () => {
 <style scoped>
 .login-page {
   min-height: 100vh;
+  width: 100vw;
+  max-width: 100vw;
   padding: 28px;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) 420px;
   gap: 32px;
   align-items: center;
+  overflow: hidden;
   background:
     radial-gradient(circle at top right, rgba(31, 111, 235, 0.12), transparent 24%),
     linear-gradient(135deg, #0f1b2d 0%, #16253a 100%);

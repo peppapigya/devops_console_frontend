@@ -558,6 +558,32 @@ onMounted(() => {
   background: transparent;
 }
 
+:deep(.sidebar-menu .el-sub-menu .el-menu) {
+  background: transparent !important;
+}
+
+:deep(.sidebar-menu .el-menu--inline .el-menu-item) {
+  background: transparent !important;
+  color: rgba(229, 239, 251, 0.76) !important;
+}
+
+:deep(.sidebar-menu .el-menu--inline .el-menu-item:hover) {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+:deep(.sidebar-menu .el-menu--inline .el-menu-item.is-active) {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(15, 140, 255, 0.28), rgba(62, 216, 255, 0.12)) !important;
+  box-shadow: inset 0 0 0 1px rgba(62, 216, 255, 0.15);
+}
+
+:deep(.sidebar-menu .el-menu-item.is-disabled),
+:deep(.sidebar-menu .el-sub-menu__title.is-disabled) {
+  background: transparent !important;
+  color: rgba(229, 239, 251, 0.35) !important;
+}
+
 .sidebar-footer {
   padding: 12px 8px 4px;
 }
