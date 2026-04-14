@@ -364,9 +364,13 @@ onMounted(() => {
 <style scoped>
 .layout-shell {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   gap: 16px;
   padding: 16px;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .layout-sidebar {

@@ -135,73 +135,102 @@ const handleLogin = async () => {
 
 <style scoped>
 .login-page {
-  min-height: 100vh;
-  width: 100vw;
-  max-width: 100vw;
-  padding: 28px;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(18px, 2.4vw, 34px);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) 420px;
-  gap: 32px;
+  gap: clamp(22px, 2vw, 36px);
   align-items: center;
   overflow: hidden;
+  position: relative;
   background:
-    radial-gradient(circle at top right, rgba(31, 111, 235, 0.12), transparent 24%),
-    linear-gradient(135deg, #0f1b2d 0%, #16253a 100%);
+    radial-gradient(circle at 8% 10%, rgba(52, 114, 224, 0.26), transparent 34%),
+    radial-gradient(circle at 88% 84%, rgba(46, 208, 174, 0.14), transparent 30%),
+    linear-gradient(132deg, #08152a 0%, #0f2344 58%, #112849 100%);
+}
+
+.login-page::before {
+  content: '';
+  position: absolute;
+  inset: -22% -8% auto;
+  height: 72%;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(118, 169, 255, 0.2), transparent 40%),
+    radial-gradient(circle at 78% 64%, rgba(58, 226, 185, 0.16), transparent 34%);
+  pointer-events: none;
+  filter: blur(24px);
 }
 
 .login-left {
   color: #edf4fb;
-  padding-left: 24px;
+  padding-left: clamp(4px, 1.2vw, 20px);
+  position: relative;
+  z-index: 1;
 }
 
 .login-left h1 {
   margin-top: 12px;
   max-width: 720px;
-  font-size: clamp(34px, 4vw, 56px);
-  line-height: 1.08;
+  font-family: "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei", sans-serif;
+  font-size: clamp(34px, 4.2vw, 58px);
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-wrap: balance;
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
 .login-left p {
   margin-top: 18px;
   max-width: 680px;
-  font-size: 16px;
-  line-height: 1.8;
-  color: rgba(237, 244, 251, 0.76);
+  font-size: 15px;
+  line-height: 1.86;
+  color: rgba(237, 244, 251, 0.8);
+  text-wrap: pretty;
 }
 
 .feature-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 28px;
+  gap: 12px;
+  margin-top: 30px;
 }
 
 .feature-item {
-  border-radius: 16px;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 14px 13px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(165, 197, 255, 0.2);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .feature-item strong {
   display: block;
-  font-size: 15px;
+  font-size: 14px;
+  color: rgba(240, 247, 255, 0.94);
+  letter-spacing: 0.01em;
 }
 
 .feature-item span {
   display: block;
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: rgba(237, 244, 251, 0.68);
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(237, 244, 251, 0.74);
 }
 
 .login-panel {
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(26, 53, 84, 0.1);
-  box-shadow: 0 16px 40px rgba(8, 18, 31, 0.16);
-  padding: 28px;
+  position: relative;
+  z-index: 1;
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(245, 250, 255, 0.92));
+  border: 1px solid rgba(157, 189, 236, 0.42);
+  box-shadow:
+    0 22px 56px rgba(4, 17, 35, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  padding: 30px 28px 24px;
 }
 
 .panel-head {
@@ -222,13 +251,16 @@ const handleLogin = async () => {
 
 .panel-head h2 {
   margin-top: 14px;
-  font-size: 28px;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   color: #172b45;
 }
 
 .panel-head p {
   margin-top: 8px;
-  color: #70839a;
+  color: #647b95;
+  font-size: 14px;
 }
 
 .login-form {
@@ -239,9 +271,12 @@ const handleLogin = async () => {
 
 .login-button {
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   font-size: 15px;
   border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px rgba(31, 111, 235, 0.28);
 }
 
 .panel-footer {
@@ -258,6 +293,7 @@ const handleLogin = async () => {
 @media (max-width: 980px) {
   .login-page {
     grid-template-columns: 1fr;
+    align-content: center;
   }
 
   .login-left {
@@ -271,7 +307,7 @@ const handleLogin = async () => {
   }
 
   .feature-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .login-panel {
@@ -280,6 +316,12 @@ const handleLogin = async () => {
 
   .panel-footer {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .feature-list {
+    grid-template-columns: 1fr;
   }
 }
 </style>

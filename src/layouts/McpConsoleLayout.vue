@@ -430,8 +430,12 @@ onMounted(() => {
 .console-shell {
   display: flex;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   padding: 18px;
   gap: 18px;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .sidebar {
