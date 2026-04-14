@@ -7,6 +7,21 @@
         面向云原生场景构建的一体化 DevOps 系统，覆盖集群可观测、CI/CD、任务调度、故障分析与智能恢复。
       </p>
 
+      <div class="stat-strip">
+        <div class="stat-item">
+          <span class="stat-value">24/7</span>
+          <span class="stat-label">Service Guard</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">99.95%</span>
+          <span class="stat-label">SLA Target</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">AI + SRE</span>
+          <span class="stat-label">Joint Analysis</span>
+        </div>
+      </div>
+
       <div class="feature-list">
         <article class="feature-item">
           <strong>可观测监控</strong>
@@ -140,7 +155,7 @@ const handleLogin = async () => {
   max-width: 100%;
   padding: clamp(18px, 2.4vw, 34px);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) 420px;
+  grid-template-columns: minmax(0, 1.2fr) 420px;
   gap: clamp(22px, 2vw, 36px);
   align-items: center;
   overflow: hidden;
@@ -168,33 +183,84 @@ const handleLogin = async () => {
   padding-left: clamp(4px, 1.2vw, 20px);
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: min(920px, 100%);
+}
+
+.section-kicker {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(238, 246, 255, 0.9);
+  border: 1px solid rgba(173, 205, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
 }
 
 .login-left h1 {
   margin-top: 12px;
-  max-width: 720px;
+  max-width: 760px;
   font-family: "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei", sans-serif;
-  font-size: clamp(34px, 4.2vw, 58px);
+  font-size: clamp(40px, 4.3vw, 62px);
   letter-spacing: 0.01em;
-  line-height: 1.05;
+  line-height: 1.1;
   text-wrap: balance;
   text-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
 .login-left p {
   margin-top: 18px;
-  max-width: 680px;
+  max-width: 700px;
   font-size: 15px;
-  line-height: 1.86;
-  color: rgba(237, 244, 251, 0.8);
+  line-height: 1.9;
+  color: rgba(237, 244, 251, 0.82);
   text-wrap: pretty;
+}
+
+.stat-strip {
+  margin-top: 22px;
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-item {
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(171, 203, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f8ff;
+  letter-spacing: 0.01em;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(237, 244, 251, 0.74);
 }
 
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
   gap: 12px;
-  margin-top: 30px;
+  margin-top: 18px;
+  max-width: 760px;
 }
 
 .feature-item {
@@ -204,6 +270,10 @@ const handleLogin = async () => {
   border: 1px solid rgba(165, 197, 255, 0.2);
   backdrop-filter: blur(8px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.feature-item:last-child {
+  grid-column: 1 / -1;
 }
 
 .feature-item strong {
@@ -306,8 +376,18 @@ const handleLogin = async () => {
     padding: 16px;
   }
 
+  .stat-strip {
+    max-width: 100%;
+    grid-template-columns: 1fr;
+  }
+
   .feature-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .feature-item:last-child {
+    grid-column: auto;
   }
 
   .login-panel {
@@ -319,9 +399,4 @@ const handleLogin = async () => {
   }
 }
 
-@media (max-width: 520px) {
-  .feature-list {
-    grid-template-columns: 1fr;
-  }
-}
 </style>

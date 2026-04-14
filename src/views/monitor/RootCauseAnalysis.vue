@@ -15,7 +15,7 @@
         </el-tag>
         <el-button v-if="session && ['analyzing', 'executing', 'waiting_approval'].includes(session.status)" :icon="VideoPause" type="warning" @click="handlePause">暂停</el-button>
         <el-button v-if="!session" :icon="Lightning" type="primary" @click="drawerVisible = true">发起分析</el-button>
-        <el-button :icon="List" @click="historyVisible = true">历史记录</el-button>
+        <el-button :icon="List" @click="handleOpenHistory">历史记录</el-button>
       </div>
     </div>
 
@@ -259,7 +259,7 @@
 </template>
 
 <script setup>
-import {computed, nextTick, onMounted, onUnmounted, reactive, ref} from 'vue'
+import {computed, nextTick, onMounted, onUnmounted, reactive, ref, watch} from 'vue'
 import {
   Check,
   Clock,
@@ -366,6 +366,10 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (sseStream) sseStream.close()
+})
+
+watch(historyVisible, (visible) => {
+  if (visible) loadHistory()
 })
 
 // ======================== 操作方法 ========================
@@ -562,13 +566,21 @@ async function refreshSession(id) {
   } catch {}
 }
 
+function handleOpenHistory() {
+  historyPage.value = 1
+  historyVisible.value = true
+}
+
 async function loadHistory() {
   historyLoading.value = true
   try {
     const res = await getSessionList({ page: historyPage.value, pageSize: 10 })
-    const d = res?.data?.data || {}
-    historyList.value = d.list || []
-    historyTotal.value = d.total || 0
+    const data = res?.data?.data
+    const fallbackData = res?.data
+    const list = data?.list ?? fallbackData?.list ?? []
+    const total = data?.total ?? fallbackData?.total ?? 0
+    historyList.value = Array.isArray(list) ? list : []
+    historyTotal.value = Number(total) || 0
   } catch {} finally {
     historyLoading.value = false
   }
