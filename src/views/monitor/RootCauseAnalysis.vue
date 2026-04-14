@@ -13,7 +13,7 @@
         <el-tag v-if="session" :type="statusTagType" effect="dark" round size="large">
           {{ statusLabel }}
         </el-tag>
-        <el-button v-if="session && session.status === 'running'" :icon="VideoPause" type="warning" @click="handlePause">暂停</el-button>
+        <el-button v-if="session && ['analyzing', 'executing', 'waiting_approval'].includes(session.status)" :icon="VideoPause" type="warning" @click="handlePause">暂停</el-button>
         <el-button v-if="!session" :icon="Lightning" type="primary" @click="drawerVisible = true">发起分析</el-button>
         <el-button :icon="List" @click="historyVisible = true">历史记录</el-button>
       </div>
@@ -319,9 +319,14 @@ const analyzeRules = {
 
 // ======================== 计算属性 ========================
 const statusMap = {
+  created: { label: '已创建', type: 'info' },
   pending: { label: '等待中', type: 'info' },
+  analyzing: { label: '分析中', type: 'warning' },
+  executing: { label: '执行中', type: 'warning' },
+  waiting_approval: { label: '等待确认', type: 'danger' },
   running: { label: '执行中', type: 'warning' },
   waiting_confirm: { label: '等待确认', type: 'danger' },
+  completed: { label: '已完成', type: 'success' },
   success: { label: '已完成', type: 'success' },
   partial: { label: '部分完成', type: 'warning' },
   failed: { label: '执行失败', type: 'danger' },
@@ -338,7 +343,7 @@ const progressPercent = computed(() => {
 
 const progressStatus = computed(() => {
   const s = session.value?.status
-  if (s === 'success') return 'success'
+  if (s === 'success' || s === 'completed') return 'success'
   if (s === 'failed') return 'exception'
   return ''
 })
@@ -392,7 +397,7 @@ async function handleStart() {
     // 初始化 session 显示
     session.value = {
       id: sessionId,
-      status: 'running',
+      status: 'created',
       log_source: analyzeForm.source,
       log_host: analyzeForm.host,
       log_service: analyzeForm.service,
@@ -489,7 +494,7 @@ function connectSSE(sessionId) {
       command: p.command,
       risk_reason: p.risk_reason
     })
-    if (session.value) session.value.status = 'waiting_confirm'
+    if (session.value) session.value.status = 'waiting_approval'
     addLog(`⚠️ 步骤${p.action_order}需要手动确认: ${p.description}`, 'warning')
   })
 
@@ -510,7 +515,7 @@ function connectSSE(sessionId) {
       session.value.status = p.status
       session.value.completed_actions = p.completed_actions
     }
-    addLog(`🎉 所有步骤执行完毕，状态: ${p.status}`, p.status === 'success' ? 'success' : 'warning')
+    addLog(`🎉 所有步骤执行完毕，状态: ${p.status}`, ['success', 'completed'].includes(p.status) ? 'success' : 'warning')
     // 刷新 session 详情
     if (session.value?.id) refreshSession(session.value.id)
   })
@@ -529,7 +534,7 @@ async function handleApprove(actionId, approved) {
   try {
     await approveAction(session.value.id, actionId, approved)
     ElMessage.success(approved ? '已确认执行' : '已跳过该步骤')
-    if (session.value) session.value.status = 'running'
+    if (session.value) session.value.status = 'executing'
   } catch (e) {
     ElMessage.error(e.message || '操作失败')
   }

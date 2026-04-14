@@ -13,6 +13,7 @@ export class SSEStream {
     this._reconnectTimer = null
     this._reconnectCount = 0
     this._maxReconnect = 3
+    this.lastEventId = 0
   }
 
   /**
@@ -21,13 +22,21 @@ export class SSEStream {
   connect() {
     if (this.closed) return
     // 将 token 附加到 URL query 参数（SSE 不支持自定义 header）
-    const url = this.token
-      ? `${this.url}?token=${encodeURIComponent(this.token)}`
-      : this.url
+    const params = new URLSearchParams()
+    if (this.token) params.set('token', this.token)
+    if (this.lastEventId > 0) params.set('since_id', String(this.lastEventId))
+    const query = params.toString()
+    const url = query ? `${this.url}?${query}` : this.url
     this.es = new EventSource(url)
 
     this.es.onmessage = (e) => {
       try {
+        if (e.lastEventId) {
+          const parsed = Number(e.lastEventId)
+          if (!Number.isNaN(parsed) && parsed > this.lastEventId) {
+            this.lastEventId = parsed
+          }
+        }
         const event = JSON.parse(e.data)
         this._dispatch(event.type, event)
         // 关闭标志
@@ -43,6 +52,7 @@ export class SSEStream {
       if (!this.closed && this._reconnectCount < this._maxReconnect) {
         this._reconnectCount++
         this._reconnectTimer = setTimeout(() => {
+          this.es?.close()
           this.connect()
         }, 2000 * this._reconnectCount)
       } else {
