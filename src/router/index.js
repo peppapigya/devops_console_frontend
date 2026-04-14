@@ -8,19 +8,19 @@ const routes = [
   {
     path: '/login',
     name: 'Login',
-    component: () => import('../views/system/login/index.vue'),
+    component: () => import('../views/system/login/DevopsLogin.vue'),
     meta: { title: '登录', hidden: true }
   },
   {
     // 已认证用户的根布局，name='AppLayout' 供 addRoute 使用
     path: '/',
     name: 'AppLayout',
-    component: () => import('../layouts/AppLayout.vue'),
+    component: () => import('../layouts/DevopsConsoleLayout.vue'),
     children: [
       {
         path: '',
         name: 'Dashboard',
-        component: () => import('../views/Dashboard.vue'),
+        component: () => import('../views/DevopsDashboard.vue'),
         meta: { title: '首页', icon: 'House' }
       },
       // CI/CD pipelines 隐藏/参数化路由
