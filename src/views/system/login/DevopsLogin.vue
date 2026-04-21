@@ -151,12 +151,13 @@ const handleLogin = async () => {
 <style scoped>
 .login-page {
   min-height: 100dvh;
-  width: 100%;
-  max-width: 100%;
+  width: min(1480px, 100%);
   padding: clamp(18px, 2.4vw, 34px);
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) 420px;
-  gap: clamp(22px, 2vw, 36px);
+  grid-template-columns: minmax(560px, 760px) minmax(360px, 420px);
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 72px);
   align-items: center;
   overflow: hidden;
   position: relative;
@@ -180,13 +181,13 @@ const handleLogin = async () => {
 
 .login-left {
   color: #edf4fb;
-  padding-left: clamp(4px, 1.2vw, 20px);
+  padding-left: clamp(4px, 1vw, 16px);
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: min(920px, 100%);
+  max-width: min(760px, 100%);
 }
 
 .section-kicker {
@@ -206,7 +207,7 @@ const handleLogin = async () => {
 
 .login-left h1 {
   margin-top: 12px;
-  max-width: 760px;
+  max-width: 680px;
   font-family: "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei", sans-serif;
   font-size: clamp(40px, 4.3vw, 62px);
   letter-spacing: 0.01em;
@@ -217,7 +218,7 @@ const handleLogin = async () => {
 
 .login-left p {
   margin-top: 18px;
-  max-width: 700px;
+  max-width: 620px;
   font-size: 15px;
   line-height: 1.9;
   color: rgba(237, 244, 251, 0.82);
@@ -226,7 +227,7 @@ const handleLogin = async () => {
 
 .stat-strip {
   margin-top: 22px;
-  max-width: 620px;
+  max-width: 520px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
@@ -260,7 +261,7 @@ const handleLogin = async () => {
   grid-template-columns: repeat(2, minmax(220px, 1fr));
   gap: 12px;
   margin-top: 18px;
-  max-width: 760px;
+  max-width: 560px;
 }
 
 .feature-item {
@@ -363,11 +364,14 @@ const handleLogin = async () => {
 @media (max-width: 980px) {
   .login-page {
     grid-template-columns: 1fr;
+    width: 100%;
     align-content: center;
+    justify-content: stretch;
   }
 
   .login-left {
     padding-left: 0;
+    max-width: 100%;
   }
 }
 

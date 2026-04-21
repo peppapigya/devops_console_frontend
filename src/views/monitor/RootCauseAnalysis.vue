@@ -350,6 +350,9 @@ const progressStatus = computed(() => {
 
 // ======================== 生命周期 ========================
 onMounted(() => {
+  if (route.query.session_id) {
+    loadHistorySession(route.query.session_id)
+  }
   // 支持从路由 query 参数自动填充告警信息
   if (route.query.host) {
     Object.assign(analyzeForm, {
